@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#09090d"><title>VILLEN X GAMING | Solo Tournament</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><img src="/vxg-logo.png" alt="VILLEN X GAMING Logo" class="brand-logo"><span>VILLEN <b>X</b> GAMING<small>FREE FIRE SOLO TOURNAMENT</small></span></a><nav><a href="#register">REGISTER</a><a href="#status">MY STATUS</a><a class="admin-link" href="/admin">ADMIN</a></nav></header>
+  <main>
+    <section class="hero"><div class="hero-copy"><p class="eyebrow">BATTLE • SURVIVE • DOMINATE</p><h1>ENTER THE<br><em>BATTLE ZONE.</em></h1><p class="hero-sub">Your skill. Your fight. Your moment. Register for the VILLEN X GAMING Free Fire Solo Tournament.</p><div class="hero-actions"><a class="btn primary" href="#register">REGISTER NOW <span>↗</span></a><span class="fee">ENTRY FEE <b id="heroFee">₹10</b></span></div></div><div class="hero-art"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="crosshair">✕</div><div class="art-label">SOLO<br><b>SHOWDOWN</b></div><div class="art-number">01</div></div></section>
+    <section class="status-strip"><div><span class="live-dot"></span><span id="registrationState">CHECKING REGISTRATION...</span></div><span>OFFICIAL TOURNAMENT PORTAL</span><span>VXM / SOLO</span></section>
+    <section class="section" id="register"><div class="section-head"><div><p class="eyebrow">PLAYER ENTRY</p><h2>CREATE YOUR <em>PROFILE</em></h2></div><p class="muted">Fill in your details carefully. Email verification is required.</p></div>
+      <div class="panel"><form id="registerForm" class="form-grid">
+        <label>REAL NAME<input name="realName" required maxlength="70" placeholder="Enter your full name"></label>
+        <label>WHATSAPP NUMBER<input name="whatsapp" required inputmode="tel" placeholder="+91XXXXXXXXXX"></label>
+        <label>CONFIRM WHATSAPP<input name="confirmWhatsapp" required inputmode="tel" placeholder="Re-enter WhatsApp number"></label>
+        <label>EMAIL ADDRESS<input name="email" type="email" required placeholder="yourname@gmail.com"></label>
+        <label>CONFIRM EMAIL<input name="confirmEmail" type="email" required placeholder="Re-enter email address"></label>
+        <label>FREE FIRE UID<input name="ffUid" required inputmode="numeric" placeholder="Your Free Fire UID"></label>
+        <label class="full">IN-GAME NAME (IGN)<input name="ign" required maxlength="40" placeholder="Your in-game name"></label>
+        <div class="full form-bottom"><p class="hint">By continuing, you confirm that all player details are correct.</p><button class="btn primary" type="submit" id="requestOtpBtn">VERIFY EMAIL <span>→</span></button></div>
+      </form><div id="otpBox" class="subpanel hidden"><p class="eyebrow">EMAIL SECURITY CHECK</p><h3>ENTER YOUR OTP</h3><p class="muted">A 6-digit verification code has been sent to your email. It expires in 10 minutes.</p><form id="otpForm" class="otp-row"><input name="otp" required inputmode="numeric" maxlength="6" placeholder="000000"><button class="btn primary">VERIFY OTP</button></form></div></div>
+    </section>
+    <section class="section hidden" id="paymentSection"><div class="section-head"><div><p class="eyebrow">PAYMENT SUBMISSION</p><h2>COMPLETE YOUR <em>ENTRY</em></h2></div><p class="muted">After payment, submit your UTR. Admin will verify it manually.</p></div><div class="panel payment-grid"><div><p class="eyebrow">ENTRY FEE</p><div class="price" id="entryFee">₹10</div><p class="muted">Pay using any UPI app to the UPI ID below.</p><div class="upi-box"><span>UPI ID</span><b id="upiId">Configure UPI in .env</b><button type="button" class="copy-btn" id="copyUpi">COPY</button></div><p class="muted small" id="upiName"></p><img id="upiQr" class="qr hidden" alt="UPI QR code"></div><div><form id="utrForm"><label>TRANSACTION UTR / REFERENCE ID<input name="utr" required minlength="8" maxlength="30" placeholder="Enter payment UTR"></label><button class="btn primary full-btn">SUBMIT PAYMENT DETAILS →</button></form><p class="hint">Do not submit a fake or reused UTR. Registration is confirmed only after admin checks the actual payment.</p></div></div></section>
+    <section class="section" id="status"><div class="section-head"><div><p class="eyebrow">PLAYER DASHBOARD</p><h2>CHECK YOUR <em>STATUS</em></h2></div><p class="muted">Already registered? Sign in with your email OTP.</p></div><div class="panel"><form id="loginRequest" class="inline-form"><label>REGISTERED EMAIL<input name="email" type="email" required placeholder="yourname@gmail.com"></label><button class="btn outline">SEND LOGIN OTP</button></form><form id="loginVerify" class="inline-form hidden"><label>6-DIGIT OTP<input name="otp" required maxlength="6" inputmode="numeric" placeholder="000000"></label><button class="btn primary">SIGN IN</button></form><div id="playerStatus" class="status-card hidden"></div></div></section>
+  </main><footer><span>© VILLEN X GAMING</span><span>PLAY FAIR. FIGHT HARD.</span></footer><div id="toast" role="status" class="toast"></div><script src="/app.js"></script>
+<script src="/app.js" defer></script>
+</body>
+</html>
