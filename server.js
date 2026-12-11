@@ -578,6 +578,33 @@ app.post('/api/admin/player/:id/decision', requireAdmin, async (req, res) => {
   }
 });
 
+// ADMIN RESET: CLEAR TEST REGISTRATIONS ONLY
+app.post('/api/admin/reset-test-data', requireAdmin, async (req, res) => {
+  try {
+    if (req.body.confirm !== 'RESET VILLEN X GAMING TEST DATA') {
+      return fail(res, 400, 'Confirmation phrase did not match.');
+    }
+
+    const playerResult = await Player.deleteMany({});
+    const otpResult = await Otp.deleteMany({});
+    const counterResult = await Counter.deleteOne({
+      _id: 'registration'
+    });
+
+    res.json({
+      ok: true,
+      message: 'All test data reset successfully. Website settings preserved.',
+      deletedPlayers: playerResult.deletedCount || 0,
+      deletedOtps: otpResult.deletedCount || 0,
+      counterReset: counterResult.deletedCount > 0
+    });
+
+  } catch (err) {
+    console.error('Admin test-data reset error:', err);
+    fail(res, 500, 'Test data reset করা যায়নি।');
+  }
+});
+
 // ADMIN SESSION CHECK
 app.get('/api/admin/session', (req, res) => {
   res.json({
